@@ -1,4 +1,4 @@
-"""Supplementary Note 1, Validation (ii): a further model re-checks the mining outputs.
+"""Supplementary Note 1, Validation (ii): independent re-check of the mining outputs with Claude Opus 4.8.
 
 v1: Template V1 re-screens every article. v2: Template V2 re-checks the material records
 and values of the retained articles and lists missed items; excluded articles that V1

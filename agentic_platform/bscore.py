@@ -116,7 +116,7 @@ def balanced_mechanical_limits(sigma_lb: np.ndarray, ut_lb: np.ndarray, kappa_me
     k_full = float(np.max(kappa_mean) - np.min(kappa_mean))
     best_q = 0
     best_su, best_ut = float(np.min(sigma_lb)), float(np.min(ut_lb))
-    for q in range(0, 96):
+    for q in range(0, 100):
         su_thr = float(np.percentile(sigma_lb, q))
         ut_thr = float(np.percentile(ut_lb, q))
         keep = (sigma_lb >= su_thr) & (ut_lb >= ut_thr)

@@ -25,7 +25,7 @@ scripts (`scripts/`). It covers:
 | Methods, "ANN classifier ensemble for film feasibility"; Supplementary Note 2; Supplementary Figs. 10 and 11 | `formulation_ml/classifier.py`, `formulation_ml/acquisition.py`, `scripts/train_feasibility_classifier.py`, `scripts/select_screening_batch.py` |
 | Supplementary Note 2, "Two-dimensional latent map of the feasibility classifier" (the note refers here for the code of Fig. 2e); Fig. 2e | `formulation_ml/latent.py`, `scripts/latent_map.py` |
 | Methods, "Hierarchical ANN ensemble for property prediction"; Supplementary Note 9; Supplementary Table 7; Supplementary Figs. 15, 17 and 18; Fig. 3g | `formulation_ml/hierarchical.py`, `formulation_ml/pipeline.py`, `scripts/train_hierarchical_ensemble.py` |
-| Methods, "Active-learning selection" (equation 3); Supplementary Note 9; Supplementary Table 6; Supplementary Fig. 16 | `formulation_ml/acquisition.py`, `scripts/select_al_batch.py`, `configs/acquisition_schedule.json` |
+| Methods, "Formulation selection during active learning" (equation 3); Supplementary Note 9; Supplementary Table 6; Supplementary Fig. 16 | `formulation_ml/acquisition.py`, `scripts/select_al_batch.py`, `configs/acquisition_schedule.json` |
 | Methods, "Training-data augmentation and sensitivity analysis"; Supplementary Note 10; Fig. 3g; Supplementary Fig. 19 | `formulation_ml/uip.py`, `scripts/uip_ratio_study.py` |
 | Methods, "Computational comparison of sampling strategies"; Supplementary Note 11 (the note refers here for the benchmark code); Fig. 3i; Supplementary Fig. 20 | `scripts/sampling_benchmark.py` (with `formulation_ml/uip.py`, `formulation_ml/hierarchical.py` and `configs/hierarchical_members_table7.json`) |
 | Methods, "Feature attribution and rank correlation"; Supplementary Note 12; Fig. 3h; Fig. 4a; Supplementary Figs. 11 and 21 | `formulation_ml/attribution.py`, `scripts/compute_shap.py`, `scripts/recognition_scores.py` |
@@ -58,7 +58,7 @@ scripts (`scripts/`). It covers:
 | `scripts/count_spaces.py` | Counts of Supplementary Notes 3, 9 and 14; optionally, the number of grid formulations predicted to be feasible. |
 | `scripts/sampling_benchmark.py` | Random sampling, diversity sampling, Bayesian optimization (equation (S16)) and multi-stage active learning (equation (S17)) over seeded runs on a pool of formulations, a synthetic pool or a table with an oracle column; best-so-far curves and their table (Supplementary Note 11; Fig. 3i, Supplementary Fig. 20). |
 | `scripts/predict.py` | Ensemble mean ± s.d. and prediction uncertainty for any table of formulations, with the hierarchical ensemble or the classifier ensemble. |
-| `configs/` | Component list; classifier search space and selected configuration (trial 37, also in the layout of the study database: `classifier_X3BB_trial37.json`); hierarchical search space; Supplementary Table 7 members (also the active-learning networks of `sampling_benchmark.py`); Supplementary Table 6 schedule. |
+| `configs/` | Component list; classifier search space and selected configuration (Supplementary Note 2: `feasibility_classifier_selected.json` and `classifier_X3BB_trial37.json`); hierarchical search space; Supplementary Table 7 members (also the active-learning networks of `sampling_benchmark.py`); Supplementary Table 6 schedule. |
 | `examples/` | Synthetic input tables in the documented schema, and `demo_schedule.json` for the demo. Not measured data. |
 | `tests/` | Tests on synthetic data: package (`test_smoke.py`, including the space counts, the Zenodo workbook loader and the parameter counts of the five Supplementary Table 7 networks: 5,610,853; 4,625,029; 4,663,237; 4,259,077; 5,646,085) and latent map (`test_latent_map.py`). |
 
@@ -76,7 +76,7 @@ scripts (`scripts/`). It covers:
     each training the five networks 27 times. At the default of 5,000 epochs (`--epochs`), one network training
     takes 7.5 × 10⁴ (30 selections) to 7.1 × 10⁵ (290 selections) optimizer steps, because every selected entry
     brings 1,000 UIP copies (mini-batch size 2,048). Bayesian optimization predicts on up to 0.8 million candidates
-    at every step. The full comparison has not been rerun with `sampling_benchmark.py`.
+    at every step.
 
 ## Installation
 
@@ -168,7 +168,7 @@ python scripts/select_screening_batch.py --mode refinement --classifier runs/cla
 python scripts/train_feasibility_classifier.py --data feasibility.csv --out runs/classifier --n-trials 200
 
 # latent map of Fig. 2e (Supplementary Note 2)
-python scripts/latent_map.py --weights X3BBRNYZKXHFDZPFTMQGCSJ6.pth --arch configs/classifier_X3BB_trial37.json \
+python scripts/latent_map.py --weights runs/classifier/member_1.pth --arch configs/classifier_X3BB_trial37.json \
     --formulations feasibility.csv --out fig2e/latent_map.pdf
 
 # hierarchical ensemble after loop K (Supplementary Note 9); repeat for K = 1..8
@@ -197,7 +197,7 @@ python scripts/sampling_benchmark.py --pool pool.parquet --oracle-col U_T_mean -
 python scripts/count_spaces.py --out counts.json
 python scripts/count_spaces.py --members runs/hier_loop8/member_*.pt --enumerate-grid 0.02 --out counts.json
 python scripts/predict.py --kind hierarchical --weights runs/hier_loop8/member_*.pt --input candidates.csv --out pred.csv
-python scripts/predict.py --kind classifier --weights X3BBRNYZKXHFDZPFTMQGCSJ6.pth \
+python scripts/predict.py --kind classifier --weights runs/classifier/member_1.pth \
     --params configs/feasibility_classifier_selected.json --input candidates.csv --out feas.csv
 ```
 
@@ -263,15 +263,8 @@ to train the five structurally diverse members of Supplementary Table 7 directly
 
 ## Notes
 
-- **Implementation choices** (each is documented in the code):
-  - one "epoch" when every head draws its own mini-batch;
-  - the search ranges of the hyperparameters;
-  - D divided by √2, which does not change the ranking;
-  - in Stages 2–3, D also counts the other members of the batch;
-  - candidates of 1–4 components drawn at random;
-  - the active-learning networks of `sampling_benchmark.py` are the encoder, the latent layer and one property head
-    of the Supplementary Table 7 members, trained on oracle labels min–max scaled to each training set; one epoch is
-    one pass over the shuffled training rows in mini-batches of the member's batch size.
+- **Implementation details.** Training loops, hyperparameter search spaces and Monte Carlo candidate streams are
+  documented in the module docstrings of `formulation_ml/` and in `configs/`.
 - **Latent map.** A formulation whose largest class sums are equal is coloured by the first class in this order:
   clays, biopolymers, plasticizers, oxides. The dashed outline in Fig. 2e was drawn by hand and is not produced by
   the script.

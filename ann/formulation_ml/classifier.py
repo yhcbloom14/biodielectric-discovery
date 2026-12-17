@@ -1,7 +1,7 @@
 """ANN classifier ensemble for film feasibility (Methods; Supplementary Note 2).
 
-The network class ``DecreasingHiddenLayerNetwork`` is kept exactly as it was used in the study, so that the trained
-weight files load into it (among them X3BBRNYZKXHFDZPFTMQGCSJ6.pth, the network of the Fig. 2e latent map). Hidden
+The network class ``DecreasingHiddenLayerNetwork`` is kept exactly as it was used in the study, including the two-unit
+bottleneck layer used for the Fig. 2e latent map. Hidden
 widths decrease linearly from ``initial_hidden_size`` to 2 over ``num_hidden_layers`` layers; every hidden layer
 except the last (two-unit bottleneck) is followed by the activation and dropout; the bottleneck feeds the single
 output logit.

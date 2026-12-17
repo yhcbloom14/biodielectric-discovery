@@ -15,7 +15,7 @@ Kinds of weight files:
 
   python scripts/predict.py --kind hierarchical --weights runs/hier_loop8/member_*.pt --input candidates.csv \
       --out pred.csv
-  python scripts/predict.py --kind classifier --weights X3BBRNYZKXHFDZPFTMQGCSJ6.pth \
+  python scripts/predict.py --kind classifier --weights runs/classifier/member_1.pth \
       --params configs/feasibility_classifier_selected.json --input candidates.csv --out feas.csv
 """
 from __future__ import annotations

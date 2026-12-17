@@ -59,10 +59,10 @@ The web platform is hosted at https://design.miami-lab.org and provides two mode
    - **Forward prediction** (`https://design.miami-lab.org/prediction`): screen up to four of the 19 library components
      within user-defined mass-fraction ranges and export the predicted $\sigma_{\text{u}}$, $U_{\text{T}}$ and $\kappa$
      (ensemble mean ± 95 % CI).
-   - **Recorded-run replay** (`https://design.miami-lab.org/device-design`, *Open replay*): inspect the complete 60 pF
-     agentic design run (`39` COMSOL simulations across five rounds) event by event, together with the audited report,
-     all four selected role cards and interactive three-dimensional COMSOL electric-potential views, without waiting for
-     new simulations.
+   - **Interactive 60-pF design demo** (`https://design.miami-lab.org/device-design`): visitors open the recorded 60-pF
+     agentic design run from the article (`39` COMSOL simulations across five rounds) directly (or under the *Replay*
+     toggle when signed in) to inspect the run event by event, together with the audited report, all four selected role
+     cards and interactive three-dimensional COMSOL electric-potential views, without waiting for new simulations.
 
 2. **Live agentic device design with an access code (20-run quota reserved for peer review)**
    - Live runs dispatch three-dimensional electrostatic finite-element simulations to our licensed COMSOL Multiphysics

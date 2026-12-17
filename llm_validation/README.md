@@ -2,9 +2,9 @@
 
 Templates and scripts for the four validation steps of Supplementary Note 1, with a small synthetic example. The
 mining outputs (screening decisions, material records and mechanical values of the retained articles) are checked
-by scripts (i), re-checked by a further model with Templates V1 and V2 (ii), tested for the robustness of the
-reported claims (iii) and compared with a blinded human reference sample (iv). The further model is Claude Opus 4.8
-(`claude-opus-4-8`), run independently of the mining pipeline and without seeing its screening decisions.
+by scripts (i), re-checked independently in separate runs with Claude Opus 4.8 (`claude-opus-4-8`) using Templates V1
+and V2 without seeing the pipeline's screening decisions (ii), tested for the robustness of the reported claims (iii)
+and compared with a blinded human reference sample (iv).
 
 The validation protocol and summary metrics of the study are reported in Supplementary Note 1.
 

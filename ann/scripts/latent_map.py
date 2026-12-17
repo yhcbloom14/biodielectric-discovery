@@ -6,7 +6,7 @@ transformation. Filled symbols mark films measured as feasible (detachable and u
 as infeasible; colours give the component class with the largest summed mass fraction (formulation_ml/latent.py).
 The dashed outline of Fig. 2e was drawn by hand and is not produced here.
 
-  python scripts/latent_map.py --weights X3BBRNYZKXHFDZPFTMQGCSJ6.pth --arch configs/classifier_X3BB_trial37.json \
+  python scripts/latent_map.py --weights runs/classifier/member_1.pth --arch configs/classifier_X3BB_trial37.json \
       --formulations feasibility.csv --out output/fig2e_latent_map.pdf
 
 With several weight files, one map is written per network (the stem of the weight file is appended to the output

@@ -1,5 +1,5 @@
 {
- "note": "Optuna search space of the feasibility classifier (Supplementary Note 2), as in the study db-model-opt-5fold-v6_pw_f1_latent. The decision threshold is fixed at 0.75 on the ensemble-mean probability.",
+ "note": "Optuna search space of the feasibility classifier (Supplementary Note 2). The decision threshold is fixed at 0.75 on the ensemble-mean probability.",
  "space": {
   "initial_hidden_size": [
    "int",

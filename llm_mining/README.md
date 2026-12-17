@@ -15,7 +15,7 @@ script checks and human reference-sample evaluation) is in `../llm_validation/`.
 
 | Article item | Files |
 |---|---|
-| Main text, "Building the component library through LLM-assisted literature mining"; Fig. 2a; Methods, "LLM-assisted literature mining for component-library construction" | whole folder |
+| Main text, "Constructing the component library through LLM-assisted literature mining"; Fig. 2a; Methods, "LLM-assisted literature mining for component library construction" | whole folder |
 | Supplementary Note 1, "LLM settings, prompt templates and validation": model and settings; "The full prompts, output schemas and scripts are available at" this folder | `pipeline/llm.py`, `prompts/`, `schemas/`, `pipeline/` |
 | Supplementary Fig. 1 (workflow) | `pipeline/step1_retrieve.py` to `pipeline/step6_mechanical_values.py` |
 

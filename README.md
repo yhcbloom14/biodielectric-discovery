@@ -22,11 +22,11 @@ experimental training and testing datasets (`Supplementary_Data_Feasibility.xlsx
 
 | Folder | Article sections | Content |
 |---|---|---|
-| [`llm_mining/`](llm_mining/) | Methods, "LLM-assisted literature mining for component-library construction"; Supplementary Note 1; Supplementary Tables 1 and 2; Supplementary Figs. 1–3 | Queries, prompt templates (Templates 1–3 and the additive-focused screening) and output schemas; six short pipeline steps: retrieval and record filters, eligibility screening, material extraction, merging and family counts, additive-focused searches by additive class, mechanical values; synthetic examples |
+| [`llm_mining/`](llm_mining/) | Methods, "LLM-assisted literature mining for component library construction"; Supplementary Note 1; Supplementary Tables 1 and 2; Supplementary Figs. 1–3 | Queries, prompt templates (Templates 1–3 and the additive-focused screening) and output schemas; six short pipeline steps: retrieval and record filters, eligibility screening, material extraction, merging and family counts, additive-focused searches by additive class, mechanical values; synthetic examples |
 | [`llm_validation/`](llm_validation/) | Supplementary Note 1, "Validation"; Templates V1 and V2 | Validation prompts, system prompt and schemas; script checks, the independent re-check with Claude Opus 4.8, robustness of the claims, the blinded human sample and the validation-table measures; synthetic examples |
 | [`robotics/`](robotics/) | Methods, "Robotic preparation of nanocomposite films"; Supplementary Note 4 | OT-2 protocol generator (`OT2ProcGeneratorV7`) and dispensing volumes |
-| [`property_labels/`](property_labels/) | Methods, "Automated dielectric characterization"; Supplementary Notes 7 and 8 | Stress–strain curves → σu and UT; impedance spectra → κ |
-| [`ann/`](ann/) | Methods, ANN sections, "Active-learning selection", "Training-data augmentation and sensitivity analysis", "Feature attribution and rank correlation", "Computational comparison of sampling strategies"; Supplementary Notes 2, 3, 9–12 and 14 | Package `formulation_ml` and one script per analysis: classifier ensemble, screening batches, latent map (Fig. 2e), hierarchical ensemble, active-learning selection (equation 3), UIP and the augmentation-ratio study, SHAP and rank correlation, recognition scores, space counts, comparison of sampling strategies (Fig. 3i), forward prediction |
+| [`property_labels/`](property_labels/) | Methods, "Mechanical characterization", "Automated dielectric characterization"; Supplementary Notes 7 and 8 | Stress–strain curves → σu and UT; impedance spectra → κ |
+| [`ann/`](ann/) | Methods, ANN sections, "Formulation selection during active learning", "Training-data augmentation and sensitivity analysis", "Feature attribution and rank correlation", "Computational comparison of sampling strategies"; Supplementary Notes 2, 3, 9–12 and 14 | Package `formulation_ml` and one script per analysis: classifier ensemble, screening batches, latent map (Fig. 2e), hierarchical ensemble, active-learning selection (equation 3), UIP and the augmentation-ratio study, SHAP and rank correlation, recognition scores, space counts, comparison of sampling strategies (Fig. 3i), forward prediction |
 | [`agentic_platform/`](agentic_platform/) | Methods, "Agentic design workflow", "Electrostatic simulations", "Design qualification and ranking"; Supplementary Notes 15, 16 and 18; Figs. 5 and 6; Supplementary Movie 7 | Qualification and `B-Score` ranking module (equations 4 and 5), schemas of the 16 agent tools, and documentation of the open-access web platform |
 | [`data/`](data/) | — | Where the two Zenodo datasets (https://doi.org/10.5281/zenodo.25223636) are placed; only its README is part of the repository |
 
@@ -100,10 +100,10 @@ agentic design runs via an access code (full details in [`agentic_platform/READM
    - **Forward prediction** (`https://design.miami-lab.org/prediction`): choose up to four of the 19 library components
      and mass-fraction ranges to obtain feasible formulations with predicted $\sigma_{\text{u}}$, $U_{\text{T}}$ and
      $\kappa$ (ensemble mean ± 95 % CI) and CSV export.
-   - **Interactive 60-pF design demo** (`https://design.miami-lab.org/device-design`, *Open replay*): step through the
-     complete recorded 60-pF agentic design run (`39` simulations across five rounds) event by event, inspect the
-     audited report and the four selected role cards, and view the three-dimensional electric-potential fields without
-     waiting for new simulations.
+   - **Interactive 60-pF design demo** (`https://design.miami-lab.org/device-design`): visitors open the recorded 60-pF
+     agentic design run from the article (`39` simulations across five rounds) directly (or under the *Replay* toggle
+     when signed in), stepping through the search event by event together with the audited report, the four selected
+     role cards and the three-dimensional electric-potential views without waiting for new simulations.
 2. **Live agentic device design (access code sign-in)**
    - Open `https://design.miami-lab.org/access` and enter an access code (or open the one-click reviewer sign-in link
      provided in the submission notes during peer review) to launch new live design runs on `/device-design`.
