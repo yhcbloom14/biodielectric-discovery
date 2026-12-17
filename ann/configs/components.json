@@ -1,0 +1,64 @@
+{
+ "note": "Column order of every composition vector (mass fractions summing to 1) and component classes (Supplementary Table 3).",
+ "components": [
+  "LAP",
+  "MMT",
+  "CMC",
+  "CNC",
+  "SLK",
+  "GEL",
+  "CHS",
+  "ALG",
+  "CAR",
+  "GLY",
+  "XYL",
+  "PHA",
+  "LAC",
+  "MGO",
+  "ZNO",
+  "TIO",
+  "ZRO",
+  "SIF",
+  "ZRF"
+ ],
+ "classes": {
+  "biopolymer": [
+   "CMC",
+   "CNC",
+   "SLK",
+   "GEL",
+   "CHS",
+   "ALG",
+   "CAR"
+  ],
+  "clay": [
+   "LAP",
+   "MMT"
+  ],
+  "plasticizer": [
+   "GLY",
+   "XYL",
+   "PHA",
+   "LAC"
+  ],
+  "oxide": [
+   "MGO",
+   "ZNO",
+   "TIO",
+   "ZRO",
+   "SIF",
+   "ZRF"
+  ]
+ },
+ "structural": [
+  "LAP",
+  "MMT",
+  "CMC",
+  "CNC",
+  "SLK",
+  "GEL",
+  "CHS",
+  "ALG",
+  "CAR"
+ ]
+}

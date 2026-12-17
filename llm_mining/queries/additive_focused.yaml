@@ -1,0 +1,31 @@
+# Additive-focused searches ("Additive-focused" rows of Supplementary Table 1; Supplementary Note 1, "Component
+# ranking and library construction"), run by pipeline/step5_additive_focused.py.
+# One query template is filled once per additive class. The class terms are class-level words; no query names a
+# specific material. Terms with a space or a hyphen are quoted when the query is built.
+
+template: "({natural_polymer_terms}) AND ({film_terms}) AND ({additive_class_terms})"
+
+retrieval:               # as for queries 1-4, unless a class sets its own years
+  per_query: 2500
+  language: en
+  type: article
+  has_doi: true
+  has_abstract: true
+  from_year: 2015
+  to_year: 2026
+
+natural_polymer_terms: [natural polymer, naturally derived polymer, bio-based polymer, biopolymer, polysaccharide,
+                        protein-based polymer]
+film_terms: [film, thin film, free-standing film, membrane, sheet, foil, substrate]
+
+classes:
+  plasticizers:
+    label: plasticizers
+    terms: [plasticizer, plasticiser, plasticization, plasticisation, polyol, sugar alcohol, organic acid]
+  clays_and_minerals:
+    label: clays and mineral fillers
+    terms: [clay, nanoclay, layered silicate, phyllosilicate, clay mineral, mineral filler]
+  oxide_fillers:
+    label: oxide fillers
+    terms: [oxide, metal oxide, oxide nanoparticle, ceramic filler, ceramic nanoparticle, dielectric filler]
+    from_year: 2005

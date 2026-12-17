@@ -1,0 +1,87 @@
+{
+  "description": "Output of Template 3 (extraction of mechanical values): one entry per reported value.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "records"
+  ],
+  "properties": {
+    "records": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "doi",
+          "property",
+          "value",
+          "unit",
+          "value_type",
+          "formulation",
+          "materials",
+          "sample_scope",
+          "evidence_sentence"
+        ],
+        "properties": {
+          "doi": {
+            "type": "string"
+          },
+          "property": {
+            "enum": [
+              "ultimate_tensile_strength",
+              "tensile_strength",
+              "youngs_modulus",
+              "tensile_modulus",
+              "elongation_at_break"
+            ]
+          },
+          "value": {
+            "type": "string"
+          },
+          "unit": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "value_type": {
+            "enum": [
+              "absolute",
+              "relative"
+            ]
+          },
+          "formulation": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "materials": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "sample_scope": {
+            "enum": [
+              "neat",
+              "composite",
+              "unclear"
+            ]
+          },
+          "evidence_sentence": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

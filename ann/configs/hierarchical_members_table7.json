@@ -1,0 +1,95 @@
+{
+ "note": "Supplementary Table 7: the five structurally diverse members of the hierarchical ANN ensemble selected after round 8 (Supplementary Note 9). Use with scripts/train_hierarchical_ensemble.py --fixed-members.",
+ "members": [
+  {
+   "member": 1,
+   "encoder_layers": "19-(40 x 360)-128",
+   "parameters": 5610853,
+   "final_training_loss": 0.00018,
+   "cfg": {
+    "depth_e": 40,
+    "width_e": 360,
+    "latent": 128,
+    "act": "relu",
+    "p_e": 0.0,
+    "head_widths": [256, 128],
+    "lr": 0.001,
+    "wd": 0.0001,
+    "lam_fe": 1.3,
+    "batch": 2048
+   }
+  },
+  {
+   "member": 2,
+   "encoder_layers": "19-(16 x 512)-128",
+   "parameters": 4625029,
+   "final_training_loss": 0.00023,
+   "cfg": {
+    "depth_e": 16,
+    "width_e": 512,
+    "latent": 128,
+    "act": "relu",
+    "p_e": 0.0,
+    "head_widths": [256, 128],
+    "lr": 0.001,
+    "wd": 0.0001,
+    "lam_fe": 1.3,
+    "batch": 2048
+   }
+  },
+  {
+   "member": 3,
+   "encoder_layers": "19-(10 x 640)-192",
+   "parameters": 4663237,
+   "final_training_loss": 0.00025,
+   "cfg": {
+    "depth_e": 10,
+    "width_e": 640,
+    "latent": 192,
+    "act": "relu",
+    "p_e": 0.0,
+    "head_widths": [256, 128],
+    "lr": 0.001,
+    "wd": 0.0001,
+    "lam_fe": 1.3,
+    "batch": 2048
+   }
+  },
+  {
+   "member": 4,
+   "encoder_layers": "19-(6 x 768)-256",
+   "parameters": 4259077,
+   "final_training_loss": 0.00029,
+   "cfg": {
+    "depth_e": 6,
+    "width_e": 768,
+    "latent": 256,
+    "act": "relu",
+    "p_e": 0.0,
+    "head_widths": [256, 128],
+    "lr": 0.001,
+    "wd": 0.0001,
+    "lam_fe": 1.3,
+    "batch": 2048
+   }
+  },
+  {
+   "member": 5,
+   "encoder_layers": "19-(2 x 1536)-256",
+   "parameters": 5646085,
+   "final_training_loss": 0.00028,
+   "cfg": {
+    "depth_e": 2,
+    "width_e": 1536,
+    "latent": 256,
+    "act": "relu",
+    "p_e": 0.0,
+    "head_widths": [256, 128],
+    "lr": 0.001,
+    "wd": 0.0001,
+    "lam_fe": 1.3,
+    "batch": 2048
+   }
+  }
+ ]
+}

@@ -1,0 +1,137 @@
+{
+ "note": "The 16 tools of the inverse-design agent grouped into the six tool groups of Supplementary Note 15 (Fig. 5a): Ask (3), Plan (4), FEA (3), ANN (2), Score (1) and Select (3).",
+ "groups": [
+  {
+   "group": "Ask",
+   "stage": "Specification setup before any simulation",
+   "tools": [
+    {
+     "name": "parse_spec",
+     "summary": "Map quoted spans of the plain-language request onto structured specification fields and platform defaults.",
+     "inputs": ["request_text", "quoted_spans", "proposed_spec"],
+     "outputs": ["spec_fields", "defaulted_fields", "out_of_range_issues"]
+    },
+    {
+     "name": "ask_user",
+     "summary": "Ask up to four multiple-choice clarification questions when phrases in the request are ambiguous.",
+     "inputs": ["questions"],
+     "outputs": ["user_answers"]
+    },
+    {
+     "name": "spec_percentiles",
+     "summary": "Return the 25th, 50th and 75th percentiles of the predicted mechanical lower bounds over the prediction grid.",
+     "inputs": ["percentiles"],
+     "outputs": ["sigma_u_lb_percentiles_MPa", "U_T_lb_percentiles_MJ_m3"]
+    }
+   ]
+  },
+  {
+   "group": "Plan",
+   "stage": "Per-round planning map and partial-capacitance screening",
+   "tools": [
+    {
+     "name": "post_plan",
+     "summary": "Record the search plan displayed to the user.",
+     "inputs": ["plan_summary", "round_index"],
+     "outputs": ["plan_id"]
+    },
+    {
+     "name": "get_design_map",
+     "summary": "Group the 9,912 registered layout-thickness combinations into regions by finger width, thickness segment and required kappa band.",
+     "inputs": ["spec_id"],
+     "outputs": ["regions", "coverage_counts"]
+    },
+    {
+     "name": "screen_candidates",
+     "summary": "Estimate required kappa with the seed-calibrated partial-capacitance model, prune regions without material improvement and propose coarse/medium/fine/final candidates.",
+     "inputs": ["round_index", "verified_bests"],
+     "outputs": ["eligible_regions", "pruned_regions", "candidates", "round_size_bounds"]
+    },
+    {
+     "name": "declare_region",
+     "summary": "Record a focus or abandon decision for a region, citing supporting tool records.",
+     "inputs": ["region_id", "decision", "supporting_call_ids"],
+     "outputs": ["recorded_decision"]
+    }
+   ]
+  },
+  {
+   "group": "FEA",
+   "stage": "COMSOL electrostatic simulation batch submission and sweep root-finding",
+   "tools": [
+    {
+     "name": "submit_fea_batch",
+     "summary": "Validate and dispatch a round of 6-12 registered layout-thickness COMSOL simulations (three-point kappa sweep on a common tetrahedral mesh).",
+     "inputs": ["round_index", "cells", "rationales"],
+     "outputs": ["batch_id", "accepted_cells"]
+    },
+    {
+     "name": "get_fea_status",
+     "summary": "Report COMSOL batch progress, safety caps and server-determined convergence status.",
+     "inputs": ["batch_id"],
+     "outputs": ["settled_cells", "converged", "remaining_budget"]
+    },
+    {
+     "name": "root_from_sweep",
+     "summary": "Determine the required relative permittivity kappa for the target capacitance from the linear C(kappa) sweep fit.",
+     "inputs": ["cell_id", "sweep_points"],
+     "outputs": ["kappa_required_raw", "linear_fit_slope", "linear_fit_intercept"]
+    }
+   ]
+  },
+  {
+   "group": "ANN",
+   "stage": "Mesh-corrected kappa window and hierarchical ANN ensemble lookup",
+   "tools": [
+    {
+     "name": "analyse_finished_cells",
+     "summary": "Run root_from_sweep, solve_kappa_window and query_formulations across all newly settled COMSOL simulations of the round.",
+     "inputs": ["batch_id"],
+     "outputs": ["analysed_cells", "qualified_counts"]
+    },
+    {
+     "name": "solve_kappa_window",
+     "summary": "Compute the mesh-corrected kappa window (0.7-4.4 % empirical mesh offset) that keeps expected capacitance within tolerance.",
+     "inputs": ["cell_id", "linear_fit", "mesh_offset"],
+     "outputs": ["kappa_center", "kappa_window_lo", "kappa_window_hi"]
+    }
+   ]
+  },
+  {
+   "group": "Score",
+   "stage": "95 % CI qualification and Balance Score (B-Score) ranking",
+   "tools": [
+    {
+     "name": "query_formulations",
+     "summary": "Match feasible prediction-grid formulations inside the kappa window, propagate 95 % capacitance intervals, filter by mechanical lower limits and compute S_C, S_M, S_E and B-Score (equations 4-5).",
+     "inputs": ["cell_id", "kappa_window"],
+     "outputs": ["qualified_designs", "top_bscore_for_cell"]
+    }
+   ]
+  },
+  {
+   "group": "Select",
+   "stage": "Four-role selection and citation-audited final report",
+   "tools": [
+    {
+     "name": "select_designs",
+     "summary": "Rank all qualified designs across rounds by B-Score and select the Balanced, Most accurate, Most robust and Easiest fabrication designs.",
+     "inputs": ["run_id"],
+     "outputs": ["role_cards", "representative_table"]
+    },
+    {
+     "name": "preaudit_report",
+     "summary": "Verify that every numerical claim in a draft narrative cites the exact tool-call record without consuming a finalization attempt.",
+     "inputs": ["draft_narrative"],
+     "outputs": ["audit_passed", "issues"]
+    },
+    {
+     "name": "finalize_report",
+     "summary": "Submit the narrative for full numerical citation audit and assemble the final report tables from recorded tool outputs (up to 3 attempts).",
+     "inputs": ["narrative"],
+     "outputs": ["final_report", "audit_receipt"]
+    }
+   ]
+  }
+ ]
+}

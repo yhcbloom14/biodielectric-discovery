@@ -1,0 +1,74 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["articles"],
+  "properties": {
+    "articles": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "materials", "values", "missed", "missed_values"],
+        "properties": {
+          "id": {"type": "string"},
+          "materials": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["id", "named", "component", "role"],
+              "properties": {
+                "id": {"type": "string"},
+                "named": {"type": "string", "enum": ["yes", "no"]},
+                "component": {"type": "string", "enum": ["yes", "no", "unclear"]},
+                "role": {"type": "string", "enum": ["matrix", "additive", "filler", "substrate_or_electrode", "reference_or_comparison", "solvent_or_processing", "other"]}
+              }
+            }
+          },
+          "values": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["id", "value", "unit", "property", "material"],
+              "properties": {
+                "id": {"type": "string"},
+                "value": {"type": "string", "enum": ["yes", "no", "unclear"]},
+                "unit": {"type": "string", "enum": ["yes", "no", "unclear"]},
+                "property": {"type": "string", "enum": ["yes", "no", "unclear"]},
+                "material": {"type": "string", "enum": ["yes", "no", "unclear"]}
+              }
+            }
+          },
+          "missed": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["name", "quote"],
+              "properties": {
+                "name": {"type": "string"},
+                "quote": {"type": "string"}
+              }
+            }
+          },
+          "missed_values": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["property", "value", "unit", "material", "quote"],
+              "properties": {
+                "property": {"type": "string", "enum": ["tensile_strength", "elastic_modulus", "elongation_at_break"]},
+                "value": {"type": "string"},
+                "unit": {"type": "string"},
+                "material": {"type": "string"},
+                "quote": {"type": "string"}
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

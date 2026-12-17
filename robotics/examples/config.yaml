@@ -1,0 +1,40 @@
+# Synthetic example configuration for generate_protocol.py (not the settings of a batch of the study).
+# Stock concentrations follow Methods ("Preparation of stock solutions and dispersions"); each batch of the
+# study used the measured concentrations of its own stocks.
+
+batch_sid: bEB-T100            # batch ID; must start with generator.proj_code
+total_mass_mg: 30              # dry solids per mixture (Supplementary Note 4)
+total_volume_ul: 4000          # total volume per mixture
+max_sources_per_sample: 4      # src{i} columns written at least up to this number
+
+# component code -> source ID (8 characters, e.g. MMT-4801) and stock concentration (mg/mL)
+sources:
+  MMT: {sid: MMT-4801, concentration_mg_per_ml: 10.0}
+  CMC: {sid: CMC-4801, concentration_mg_per_ml: 7.5}
+  ALG: {sid: ALG-4801, concentration_mg_per_ml: 15.0}
+  CAR: {sid: CAR-4801, concentration_mg_per_ml: 15.0}
+  GLY: {sid: GLY-4801, concentration_mg_per_ml: 15.0}
+  CNC: {sid: CNC-4801, concentration_mg_per_ml: 15.0}
+  MGO: {sid: MGO-4801, concentration_mg_per_ml: 15.0}
+
+# Settings passed to OT2ProcGeneratorV7; defaults in get_default_configs() of matal/robot/ot2/protocol_v7.py
+generator:
+  proj_code: bE                # 2 characters: lowercase + uppercase
+  proj_owner: XX               # 2 uppercase characters, printed on the labels
+  batch_desc: synthetic example
+  add_water: true              # deionized water up to water_target_vol
+  water_target_vol: 4000       # uL
+  water_first: true
+  src_labware_type: OT_TUBE_50ML
+  dst_labware_type: OT_TUBE_15ML
+  src_slots: '2,3,4,5'
+  dst_slots: '6,7,8,9,10,11'
+  src_extra_vol: 3000          # uL of dead volume per source tube
+  n_samples_per_proc: 90
+  aspirate_delay: 0
+  airgap_delay: 150
+  dispense_delay: 25
+  blowout_delay: 25
+  proc_sid_start: 0
+  label_template: avery_5267
+  label_types: ''              # no label sheets (they need Ghostscript and the label fonts)

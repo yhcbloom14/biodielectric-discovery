@@ -1,0 +1,170 @@
+{
+ "_note": "Canned model answers for the --mock demo, keyed by template, pass or run, and DOI. Synthetic, written for the records of mock_openalex.json.",
+ "template_1_screening": {
+  "strict": {
+   "10.0000/synthetic.1": [
+     {"doi": "10.0000/synthetic.1", "decision": "include", "reason_codes": [], "evidence_sentences": ["Here, chitosan films plasticized with glycerol were prepared and tested as flexible humidity sensors."]}
+   ],
+   "10.0000/synthetic.2": [
+     {"doi": "10.0000/synthetic.2", "decision": "include", "reason_codes": [], "evidence_sentences": ["Gelatin, a protein-based polymer, was cast into films containing 0 to 5 wt% montmorillonite (MMT).", "The films are proposed for food packaging."]}
+   ],
+   "10.0000/synthetic.5": [
+     {"doi": "10.0000/synthetic.5", "decision": "include", "reason_codes": [], "evidence_sentences": ["Cellulose nanocrystal (CNC) films are a transparent biopolymer substrate for flexible electronics."]}
+   ],
+   "10.0000/synthetic.6": [
+     {"doi": "10.0000/synthetic.6", "decision": "exclude", "reason_codes": ["synthetic_matrix_polymer"], "evidence_sentences": ["Starch, a low-cost natural polymer, was blended into poly(vinyl alcohol) (PVA) films at 10 wt%.", "The PVA matrix provided flexibility, while starch increased the rate of biodegradation."]}
+   ],
+   "10.0000/synthetic.10": [
+     {"doi": "10.0000/synthetic.10", "decision": "uncertain", "reason_codes": ["ambiguous"], "evidence_sentences": ["Kappa-carrageenan, a sulfated polysaccharide, was gelled with potassium chloride into hydrogel films."]}
+   ]
+  },
+  "high-recall": {
+   "10.0000/synthetic.1": [
+     {"doi": "10.0000/synthetic.1", "decision": "include", "reason_codes": [], "evidence_sentences": ["Here, chitosan films plasticized with glycerol were prepared and tested as flexible humidity sensors."]}
+   ],
+   "10.0000/synthetic.2": [
+     {"doi": "10.0000/synthetic.2", "decision": "include", "reason_codes": [], "evidence_sentences": ["Gelatin, a protein-based polymer, was cast into films containing 0 to 5 wt% montmorillonite (MMT)."]}
+   ],
+   "10.0000/synthetic.5": [
+     {"doi": "10.0000/synthetic.5", "decision": "include", "reason_codes": [], "evidence_sentences": ["Cellulose nanocrystal (CNC) films are a transparent biopolymer substrate for flexible electronics.", "Silver nanowires were spray-coated on free-standing CNC films to form conductive electrodes."]}
+   ],
+   "10.0000/synthetic.6": [
+     {"doi": "10.0000/synthetic.6", "decision": "uncertain", "reason_codes": ["ambiguous"], "evidence_sentences": ["Starch, a low-cost natural polymer, was blended into poly(vinyl alcohol) (PVA) films at 10 wt%."]}
+   ],
+   "10.0000/synthetic.10": [
+     {"doi": "10.0000/synthetic.10", "decision": "include", "reason_codes": [], "evidence_sentences": ["The films showed an ionic conductivity of 0.8 S/m and were used as strain sensors."]}
+   ]
+  },
+  "skeptical": {
+   "10.0000/synthetic.1": [
+     {"doi": "10.0000/synthetic.1", "decision": "include", "reason_codes": [], "evidence_sentences": ["Here, chitosan films plasticized with glycerol were prepared and tested as flexible humidity sensors."]}
+   ],
+   "10.0000/synthetic.2": [
+     {"doi": "10.0000/synthetic.2", "decision": "include", "reason_codes": [], "evidence_sentences": ["Gelatin, a protein-based polymer, was cast into films containing 0 to 5 wt% montmorillonite (MMT).", "The films are proposed for food packaging."]}
+   ],
+   "10.0000/synthetic.5": [
+     {"doi": "10.0000/synthetic.5", "decision": "uncertain", "reason_codes": ["ambiguous"], "evidence_sentences": ["Cellulose nanocrystal (CNC) films are a transparent biopolymer substrate for flexible electronics."]}
+   ],
+   "10.0000/synthetic.6": [
+     {"doi": "10.0000/synthetic.6", "decision": "exclude", "reason_codes": ["synthetic_matrix_polymer"], "evidence_sentences": ["The PVA matrix provided flexibility, while starch increased the rate of biodegradation."]}
+   ],
+   "10.0000/synthetic.10": [
+     {"doi": "10.0000/synthetic.10", "decision": "uncertain", "reason_codes": ["ambiguous"], "evidence_sentences": ["Kappa-carrageenan, a sulfated polysaccharide, was gelled with potassium chloride into hydrogel films.", "The hydrogel films could be stretched to 300% strain."]}
+   ]
+  }
+ },
+ "template_2_materials": {
+  "run1": {
+   "10.0000/synthetic.1": [
+     {"doi": "10.0000/synthetic.1", "surface_form": "chitosan", "canonical_full_name": "chitosan", "broad_class": "natural_polymer", "role": "matrix", "evidence_sentence": "Here, chitosan films plasticized with glycerol were prepared and tested as flexible humidity sensors."},
+     {"doi": "10.0000/synthetic.1", "surface_form": "glycerol", "canonical_full_name": "glycerol", "broad_class": "small_molecule_additive", "role": "plasticizer", "evidence_sentence": "Here, chitosan films plasticized with glycerol were prepared and tested as flexible humidity sensors."}
+   ],
+   "10.0000/synthetic.2": [
+     {"doi": "10.0000/synthetic.2", "surface_form": "Gelatin", "canonical_full_name": "gelatin", "broad_class": "natural_polymer", "role": "matrix", "evidence_sentence": "Gelatin, a protein-based polymer, was cast into films containing 0 to 5 wt% montmorillonite (MMT)."},
+     {"doi": "10.0000/synthetic.2", "surface_form": "montmorillonite", "canonical_full_name": "montmorillonite", "broad_class": "mineral_layered_filler", "role": "reinforcement", "evidence_sentence": "Montmorillonite was added to the gelatin films."}
+   ],
+   "10.0000/synthetic.5": [
+     {"doi": "10.0000/synthetic.5", "surface_form": "Cellulose nanocrystal (CNC)", "canonical_full_name": "cellulose nanocrystal", "broad_class": "natural_polymer", "role": "matrix", "evidence_sentence": "Cellulose nanocrystal (CNC) films are a transparent biopolymer substrate for flexible electronics."},
+     {"doi": "10.0000/synthetic.5", "surface_form": "Silver nanowires", "canonical_full_name": "silver nanowires", "broad_class": "other", "role": "conductive_filler", "evidence_sentence": "Silver nanowires were spray-coated on free-standing CNC films to form conductive electrodes."}
+   ],
+   "10.0000/synthetic.6": [
+     {"doi": "10.0000/synthetic.6", "surface_form": "Starch", "canonical_full_name": "starch", "broad_class": "natural_polymer", "role": "filler", "evidence_sentence": "Starch, a low-cost natural polymer, was blended into poly(vinyl alcohol) (PVA) films at 10 wt%."},
+     {"doi": "10.0000/synthetic.6", "surface_form": "poly(vinyl alcohol) (PVA)", "canonical_full_name": "poly(vinyl alcohol)", "broad_class": "other", "role": "matrix", "evidence_sentence": "Starch, a low-cost natural polymer, was blended into poly(vinyl alcohol) (PVA) films at 10 wt%."}
+   ],
+   "10.0000/synthetic.10": [
+     {"doi": "10.0000/synthetic.10", "surface_form": "Kappa-carrageenan", "canonical_full_name": "kappa-carrageenan", "broad_class": "natural_polymer", "role": "matrix", "evidence_sentence": "Kappa-carrageenan, a sulfated polysaccharide, was gelled with potassium chloride into hydrogel films."},
+     {"doi": "10.0000/synthetic.10", "surface_form": "potassium chloride", "canonical_full_name": "potassium chloride", "broad_class": "small_molecule_additive", "role": null, "evidence_sentence": "Kappa-carrageenan, a sulfated polysaccharide, was gelled with potassium chloride into hydrogel films."}
+   ]
+  },
+  "run2": {
+   "10.0000/synthetic.1": [
+     {"doi": "10.0000/synthetic.1", "surface_form": "Chitosan", "canonical_full_name": "chitosan", "broad_class": "natural_polymer", "role": "matrix", "evidence_sentence": "Chitosan is a renewable polysaccharide that forms transparent films by solution casting."},
+     {"doi": "10.0000/synthetic.1", "surface_form": "glycerol", "canonical_full_name": "glycerol", "broad_class": "small_molecule_additive", "role": "plasticizer", "evidence_sentence": "The film with 20 wt% glycerol showed a tensile strength of 38.5 MPa and an elongation at break of 24%."},
+     {"doi": "10.0000/synthetic.1", "surface_form": "acetic acid", "canonical_full_name": "acetic acid", "broad_class": "small_molecule_additive", "role": null, "evidence_sentence": "Chitosan was dissolved in 1% acetic acid before casting."}
+   ],
+   "10.0000/synthetic.2": [
+     {"doi": "10.0000/synthetic.2", "surface_form": "Gelatin", "canonical_full_name": "gelatin", "broad_class": "natural_polymer", "role": "matrix", "evidence_sentence": "Gelatin, a protein-based polymer, was cast into films containing 0 to 5 wt% montmorillonite (MMT)."},
+     {"doi": "10.0000/synthetic.2", "surface_form": "montmorillonite (MMT)", "canonical_full_name": "montmorillonite", "broad_class": "mineral_layered_filler", "role": "reinforcement", "evidence_sentence": "Gelatin, a protein-based polymer, was cast into films containing 0 to 5 wt% montmorillonite (MMT)."}
+   ],
+   "10.0000/synthetic.5": [
+     {"doi": "10.0000/synthetic.5", "surface_form": "CNC", "canonical_full_name": "cellulose nanocrystal", "broad_class": "natural_polymer", "role": "matrix", "evidence_sentence": "Silver nanowires were spray-coated on free-standing CNC films to form conductive electrodes."},
+     {"doi": "10.0000/synthetic.5", "surface_form": "Silver nanowires", "canonical_full_name": "silver nanowires", "broad_class": "other", "role": "conductive_filler", "evidence_sentence": "Silver nanowires were spray-coated on free-standing CNC films to form conductive electrodes."},
+     {"doi": "10.0000/synthetic.5", "surface_form": "PET", "canonical_full_name": "polyethylene terephthalate", "broad_class": "other", "role": "substrate", "evidence_sentence": "The electrodes were compared with those on polyethylene terephthalate."}
+   ],
+   "10.0000/synthetic.6": [
+     {"doi": "10.0000/synthetic.6", "surface_form": "Starch", "canonical_full_name": "starch", "broad_class": "natural_polymer", "role": "filler", "evidence_sentence": "Starch, a low-cost natural polymer, was blended into poly(vinyl alcohol) (PVA) films at 10 wt%."},
+     {"doi": "10.0000/synthetic.6", "surface_form": "PVA", "canonical_full_name": "poly(vinyl alcohol)", "broad_class": "other", "role": "matrix", "evidence_sentence": "The PVA matrix provided flexibility, while starch increased the rate of biodegradation."}
+   ],
+   "10.0000/synthetic.10": [
+     {"doi": "10.0000/synthetic.10", "surface_form": "Kappa-carrageenan", "canonical_full_name": "kappa-carrageenan", "broad_class": "natural_polymer", "role": "matrix", "evidence_sentence": "Kappa-carrageenan, a sulfated polysaccharide, was gelled with potassium chloride into hydrogel films."},
+     {"doi": "10.0000/synthetic.10", "surface_form": "potassium chloride", "canonical_full_name": "potassium chloride", "broad_class": "small_molecule_additive", "role": null, "evidence_sentence": "Kappa-carrageenan, a sulfated polysaccharide, was gelled with potassium chloride into hydrogel films."}
+   ]
+  }
+ },
+ "template_3_mechanical": {
+  "*": {
+   "10.0000/synthetic.1": [
+     {"doi": "10.0000/synthetic.1", "property": "tensile_strength", "value": "38.5", "unit": "MPa", "value_type": "absolute", "formulation": "chitosan film with 20 wt% glycerol", "materials": ["chitosan", "glycerol"], "sample_scope": "composite", "evidence_sentence": "The film with 20 wt% glycerol showed a tensile strength of 38.5 MPa and an elongation at break of 24%."},
+     {"doi": "10.0000/synthetic.1", "property": "elongation_at_break", "value": "24", "unit": "%", "value_type": "absolute", "formulation": "chitosan film with 20 wt% glycerol", "materials": ["chitosan", "glycerol"], "sample_scope": "composite", "evidence_sentence": "The film with 20 wt% glycerol showed a tensile strength of 38.5 MPa and an elongation at break of 24%."},
+     {"doi": "10.0000/synthetic.1", "property": "tensile_strength", "value": "30", "unit": "%", "value_type": "relative", "formulation": "chitosan films with 10 to 30 wt% glycerol", "materials": ["chitosan", "glycerol"], "sample_scope": "composite", "evidence_sentence": "Increasing the glycerol content from 10 to 30 wt% decreased the tensile strength by 30%."}
+   ],
+   "10.0000/synthetic.2": [
+     {"doi": "10.0000/synthetic.2", "property": "youngs_modulus", "value": "1.2", "unit": "GPa", "value_type": "absolute", "formulation": "gelatin film with 3 wt% MMT", "materials": ["gelatin", "montmorillonite"], "sample_scope": "composite", "evidence_sentence": "The addition of 3 wt% MMT increased the Young's modulus of the films to 1.2 GPa and reduced their water vapour permeability."},
+     {"doi": "10.0000/synthetic.2", "property": "elongation_at_break", "value": "12.5 ± 1.4", "unit": "%", "value_type": "absolute", "formulation": "gelatin/MMT film", "materials": ["gelatin", "MMT"], "sample_scope": "composite", "evidence_sentence": "The elongation at break of the gelatin/MMT film was 12.5 ± 1.4%."}
+   ]
+  }
+ },
+ "additive_focused_screening": {
+  "strict": {
+   "10.0000/synthetic.12": [
+     {"doi": "10.0000/synthetic.12", "decision": "include", "reason_codes": ["eligible_same_system"], "matched_polymers": ["Starch"], "matched_additives": ["sorbitol"], "evidence_sentences": ["Starch films were plasticized with 15 to 30 wt% sorbitol and conditioned at 50% relative humidity."]}
+   ],
+   "10.0000/synthetic.1": [
+     {"doi": "10.0000/synthetic.1", "decision": "include", "reason_codes": ["eligible_same_system"], "matched_polymers": ["chitosan"], "matched_additives": ["glycerol"], "evidence_sentences": ["Here, chitosan films plasticized with glycerol were prepared and tested as flexible humidity sensors."]}
+   ],
+   "10.0000/synthetic.13": [
+     {"doi": "10.0000/synthetic.13", "decision": "include", "reason_codes": ["eligible_same_system"], "matched_polymers": ["Sodium alginate"], "matched_additives": ["halloysite nanotubes"], "evidence_sentences": ["Sodium alginate, a natural polymer from brown algae, was cast into films with 2 wt% halloysite nanotubes."]}
+   ],
+   "10.0000/synthetic.14": [
+     {"doi": "10.0000/synthetic.14", "decision": "exclude", "reason_codes": ["no_named_class_member"], "matched_polymers": ["Chitosan"], "matched_additives": [], "evidence_sentences": ["Chitosan, a cationic polysaccharide, was cast into films filled with 5 wt% clay."]}
+   ],
+   "10.0000/synthetic.15": [
+     {"doi": "10.0000/synthetic.15", "decision": "exclude", "reason_codes": ["no_named_class_member"], "matched_polymers": ["Chitosan"], "matched_additives": [], "evidence_sentences": ["Chitosan films were reinforced with 1 wt% graphene oxide by solution casting."]}
+   ]
+  },
+  "high-recall": {
+   "10.0000/synthetic.12": [
+     {"doi": "10.0000/synthetic.12", "decision": "include", "reason_codes": ["eligible_same_system"], "matched_polymers": ["Starch"], "matched_additives": ["sorbitol"], "evidence_sentences": ["Starch films were plasticized with 15 to 30 wt% sorbitol and conditioned at 50% relative humidity.", "Sorbitol increased the elongation at break of the films and lowered their water uptake."]}
+   ],
+   "10.0000/synthetic.1": [
+     {"doi": "10.0000/synthetic.1", "decision": "include", "reason_codes": ["eligible_same_system"], "matched_polymers": ["chitosan"], "matched_additives": ["glycerol"], "evidence_sentences": ["Here, chitosan films plasticized with glycerol were prepared and tested as flexible humidity sensors.", "The film with 20 wt% glycerol showed a tensile strength of 38.5 MPa and an elongation at break of 24%."]}
+   ],
+   "10.0000/synthetic.13": [
+     {"doi": "10.0000/synthetic.13", "decision": "include", "reason_codes": ["eligible_same_system"], "matched_polymers": ["Sodium alginate", "alginate"], "matched_additives": ["halloysite nanotubes"], "evidence_sentences": ["Sodium alginate, a natural polymer from brown algae, was cast into films with 2 wt% halloysite nanotubes.", "The halloysite nanotubes were well dispersed in the alginate matrix and increased the tensile strength of the films."]}
+   ],
+   "10.0000/synthetic.14": [
+     {"doi": "10.0000/synthetic.14", "decision": "uncertain", "reason_codes": ["ambiguous"], "matched_polymers": ["Chitosan"], "matched_additives": [], "evidence_sentences": ["Chitosan, a cationic polysaccharide, was cast into films filled with 5 wt% clay."]}
+   ],
+   "10.0000/synthetic.15": [
+     {"doi": "10.0000/synthetic.15", "decision": "uncertain", "reason_codes": ["ambiguous"], "matched_polymers": ["Chitosan"], "matched_additives": [], "evidence_sentences": ["Chitosan films were reinforced with 1 wt% graphene oxide by solution casting."]}
+   ]
+  },
+  "skeptical": {
+   "10.0000/synthetic.12": [
+     {"doi": "10.0000/synthetic.12", "decision": "include", "reason_codes": ["eligible_same_system"], "matched_polymers": ["Starch"], "matched_additives": ["sorbitol"], "evidence_sentences": ["Starch films were plasticized with 15 to 30 wt% sorbitol and conditioned at 50% relative humidity."]}
+   ],
+   "10.0000/synthetic.1": [
+     {"doi": "10.0000/synthetic.1", "decision": "include", "reason_codes": ["eligible_same_system"], "matched_polymers": ["chitosan"], "matched_additives": ["glycerol"], "evidence_sentences": ["Here, chitosan films plasticized with glycerol were prepared and tested as flexible humidity sensors."]}
+   ],
+   "10.0000/synthetic.13": [
+     {"doi": "10.0000/synthetic.13", "decision": "include", "reason_codes": ["eligible_same_system"], "matched_polymers": ["Sodium alginate"], "matched_additives": ["halloysite nanotubes"], "evidence_sentences": ["Sodium alginate, a natural polymer from brown algae, was cast into films with 2 wt% halloysite nanotubes."]}
+   ],
+   "10.0000/synthetic.14": [
+     {"doi": "10.0000/synthetic.14", "decision": "exclude", "reason_codes": ["no_named_class_member"], "matched_polymers": ["Chitosan"], "matched_additives": [], "evidence_sentences": ["Chitosan, a cationic polysaccharide, was cast into films filled with 5 wt% clay."]}
+   ],
+   "10.0000/synthetic.15": [
+     {"doi": "10.0000/synthetic.15", "decision": "exclude", "reason_codes": ["no_named_class_member"], "matched_polymers": ["Chitosan"], "matched_additives": [], "evidence_sentences": ["Chitosan films were reinforced with 1 wt% graphene oxide by solution casting.", "The graphene oxide sheets increased the tensile strength of the chitosan films."]}
+   ]
+  }
+ }
+}

@@ -1,0 +1,14 @@
+# Python 3.12. Versions are those of the environment in which formulation_ml, the scripts and the tests were
+# checked; newer versions are expected to work.
+numpy==1.26.4
+pandas==2.2.3
+scipy==1.17.1
+scikit-learn==1.5.1
+torch==2.12.1
+optuna==4.0.0
+shap==0.47.2
+openpyxl==3.1.5        # .xlsx tables
+tqdm==4.66.5
+matplotlib==3.9.2      # latent map and sampling-comparison figures
+pyarrow==23.0.1        # .parquet tables
+pytest==9.0.3

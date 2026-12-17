@@ -1,0 +1,58 @@
+{
+  "description": "Output of Template 2 (extraction of materials): one entry per material named in an article.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "records"
+  ],
+  "properties": {
+    "records": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "doi",
+          "surface_form",
+          "canonical_full_name",
+          "broad_class",
+          "role",
+          "evidence_sentence"
+        ],
+        "properties": {
+          "doi": {
+            "type": "string"
+          },
+          "surface_form": {
+            "type": "string"
+          },
+          "canonical_full_name": {
+            "type": "string"
+          },
+          "broad_class": {
+            "enum": [
+              "natural_polymer",
+              "small_molecule_additive",
+              "mineral_layered_filler",
+              "oxide_ceramic",
+              "other"
+            ]
+          },
+          "role": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "evidence_sentence": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

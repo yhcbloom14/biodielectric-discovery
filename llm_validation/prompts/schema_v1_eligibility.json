@@ -1,0 +1,47 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["articles"],
+  "properties": {
+    "articles": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "c1", "c2", "c3"],
+        "properties": {
+          "id": {"type": "string"},
+          "c1": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["answer", "polymer", "quote"],
+            "properties": {
+              "answer": {"type": "string", "enum": ["yes", "no", "unclear"]},
+              "polymer": {"type": "string"},
+              "quote": {"type": "string"}
+            }
+          },
+          "c2": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["answer", "quote"],
+            "properties": {
+              "answer": {"type": "string", "enum": ["yes", "no", "unclear"]},
+              "quote": {"type": "string"}
+            }
+          },
+          "c3": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["answer", "basis", "quote"],
+            "properties": {
+              "answer": {"type": "string", "enum": ["yes", "no", "unclear"]},
+              "basis": {"type": "string", "enum": ["electronics", "energy", "sensing", "packaging", "mechanical", "electrical", "dielectric", "none"]},
+              "quote": {"type": "string"}
+            }
+          }
+        }
+      }
+    }
+  }
+}

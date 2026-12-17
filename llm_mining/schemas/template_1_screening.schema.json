@@ -1,0 +1,54 @@
+{
+  "description": "Output of Template 1 (eligibility screening): one entry per article and pass.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "records"
+  ],
+  "properties": {
+    "records": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "doi",
+          "decision",
+          "reason_codes",
+          "evidence_sentences"
+        ],
+        "properties": {
+          "doi": {
+            "type": "string"
+          },
+          "decision": {
+            "enum": [
+              "include",
+              "exclude",
+              "uncertain"
+            ]
+          },
+          "reason_codes": {
+            "type": "array",
+            "items": {
+              "enum": [
+                "review_or_non_research",
+                "not_natural_polymer",
+                "synthetic_matrix_polymer",
+                "no_film_or_substrate_form",
+                "off_topic_application",
+                "ambiguous"
+              ]
+            }
+          },
+          "evidence_sentences": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

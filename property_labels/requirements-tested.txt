@@ -1,0 +1,7 @@
+# Tested versions (Python 3.12.4, macOS 26.6, Apple M2); the demo in README.md ran with these versions.
+et_xmlfile==2.0.0
+numpy==1.26.4
+openpyxl==3.1.5
+pandas==3.0.6
+python-dateutil==4.0.0
+tzdata==2026.6

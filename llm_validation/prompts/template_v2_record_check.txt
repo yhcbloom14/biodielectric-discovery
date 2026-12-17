@@ -1,0 +1,18 @@
+For each article below, check the extracted records against its title and abstract.
+
+Material records. For each one, answer:
+- named: is the material named in the title or abstract? ("yes" or "no") Count any form of the same material's name, including an abbreviation (for example "CNC" for cellulose nanocrystals or "CS" for chitosan).
+- component: is it a component of the film studied, that is, the matrix polymer, an additive (for example a plasticizer, crosslinker or dopant) or a filler or reinforcement (for example a clay, oxide, carbon material or nanoparticle)? Answer "no" if it is only a substrate, electrode, reference or comparison material, solvent, processing agent or anything else that the film does not contain. Answer "unclear" if the title and abstract do not allow a judgment.
+- role: one of matrix, additive, filler, substrate_or_electrode, reference_or_comparison, solvent_or_processing, other. Plasticizers, crosslinkers and dopants are additives; reinforcements and conductive fillers are fillers.
+
+Value records. For each one, answer whether the title or abstract reports this number as written (value), in this unit (unit), for this property (property) and for a film that contains this material (material): "yes", "no" or "unclear" for each.
+
+Missed materials. List every material that the title or abstract names as a component of the film studied but that is missing from the material records, with the words that name it copied verbatim. List concrete materials only, not umbrella terms such as biopolymer, plasticizer or nanofiller, and list each distinct material once. If an article has no material records, list all components of the film studied.
+
+Missed values. List every tensile strength, elastic modulus or elongation at break that the title or abstract reports for a film studied but that is missing from the value records, with the value and unit as written, the film (material or formulation) it was measured on and the words that report it copied verbatim. Count only properties named explicitly: tensile strength, including ultimate tensile strength (give as tensile_strength); Young's or tensile modulus, or a modulus whose tensile context the text makes clear (give as elastic_modulus); and elongation or strain at break (give as elongation_at_break). A generic "strength" or "modulus" does not count. List absolute values, ranges or bounds only, not relative changes such as "increased by 40%".
+
+Leave a list empty when nothing is missing. Return one entry for every article, using its label as the id, and one answer for every record, using the record labels.
+
+Articles
+
+{articles}

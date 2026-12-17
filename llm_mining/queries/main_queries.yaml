@@ -1,0 +1,49 @@
+# Main search: queries 1-4 of Supplementary Table 1 (Supplementary Note 1, "LLM-assisted literature mining"), run
+# by pipeline/step1_retrieve.py. All four queries combine natural-polymer and film-form terms; queries 2-4 add
+# mechanical, additive or dielectric terms. No query names a specific material.
+
+retrieval:
+  per_query: 2500        # highest-ranked records (OpenAlex relevance) kept per query
+  language: en           # English-language
+  type: article          # research articles
+  has_doi: true
+  has_abstract: true
+  from_year: 2015
+  to_year: 2026
+
+queries:
+  - id: q1
+    name: Broad
+    purpose: Material and additive discovery
+    query: >-
+      ("natural polymer" OR "naturally derived polymer" OR "bio-based polymer" OR biopolymer OR polysaccharide
+      OR "protein-based polymer" OR "renewable polymer") AND (film OR "thin film" OR "free-standing film"
+      OR membrane OR sheet OR foil OR substrate)
+
+  - id: q2
+    name: Mechanical
+    purpose: Abstract-reported mechanical properties
+    query: >-
+      ("natural polymer" OR "naturally derived polymer" OR "bio-based polymer" OR biopolymer OR polysaccharide
+      OR "protein-based polymer") AND (film OR "thin film" OR "free-standing film" OR membrane OR sheet OR foil
+      OR substrate) AND ("ultimate tensile strength" OR "tensile strength" OR "elongation at break"
+      OR "Young's modulus" OR "tensile modulus" OR toughness OR "stress-strain")
+
+  - id: q3
+    name: Additives
+    purpose: Additives, reinforcements and pairings
+    query: >-
+      ("natural polymer" OR "naturally derived polymer" OR "bio-based polymer" OR biopolymer OR polysaccharide
+      OR "protein-based polymer") AND (film OR "thin film" OR "free-standing film" OR membrane OR sheet OR foil
+      OR substrate) AND (additive OR plasticizer OR flexibilizer OR crosslinker OR reinforcement OR nanofiller
+      OR "layered silicate" OR clay OR ceramic OR oxide OR "inorganic filler" OR "small molecule")
+
+  - id: q4
+    name: Dielectric
+    purpose: Dielectric and electronics evidence
+    query: >-
+      ("natural polymer" OR "naturally derived polymer" OR "bio-based polymer" OR biopolymer OR polysaccharide
+      OR "protein-based polymer") AND (film OR "thin film" OR "free-standing film" OR membrane OR sheet OR foil
+      OR substrate) AND ("dielectric constant" OR "relative permittivity" OR permittivity OR "dielectric loss"
+      OR "loss tangent" OR capacitor OR inductor OR "printed electronics" OR "flexible electronics"
+      OR "electronic substrate")

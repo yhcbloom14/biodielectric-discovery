@@ -1,0 +1,28 @@
+{
+ "note": "Selected classifier configuration of Supplementary Note 2: trial 37 of the Optuna study db-model-opt-5fold-v6_pw_f1_latent (model_uid X3BBRNYZKXHFDZPFTMQGCSJ6, the network of Fig. 2e). 'threshold' is the decision threshold recorded with this trial; the ensemble uses 0.75 on the ensemble-mean probability.",
+ "trial": 37,
+ "model_uid": "X3BBRNYZKXHFDZPFTMQGCSJ6",
+ "cv_f1": 0.4134039676795489,
+ "layer_widths": [
+  19,
+  208,
+  156,
+  105,
+  54,
+  2,
+  1
+ ],
+ "params": {
+  "activation": "tanh",
+  "batch_size": 256,
+  "class_weight": 13.168183609776959,
+  "hidden_dropout": 0.15516804962637143,
+  "initial_hidden_size": 208,
+  "l2": 0.0003013800959087489,
+  "lr": 0.00011535714974665583,
+  "num_epochs": 40000,
+  "num_hidden_layers": 5,
+  "threshold": 0.6360552036601541,
+  "weight_init": "kaiming_uniform_"
+ }
+}

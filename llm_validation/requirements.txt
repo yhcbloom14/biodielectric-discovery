@@ -1,0 +1,2 @@
+# llm_validation: Python >= 3.9. The scripts use only the standard library.
+anthropic>=0.120   # live calls of validate/llm_check.py only (not needed with --mock)

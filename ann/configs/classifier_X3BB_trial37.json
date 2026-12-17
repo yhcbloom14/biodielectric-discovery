@@ -1,0 +1,38 @@
+{
+ "description": "Hyperparameters of the feasibility-classifier network of the Fig. 2e latent map (the selected configuration of Supplementary Note 2), exported from the Optuna study database db-model-opt-5fold-v6_pw_f1_latent.db: trial 37, model_uid X3BBRNYZKXHFDZPFTMQGCSJ6. The same network as configs/feasibility_classifier_selected.json, in the layout of the study database ('architecture' and 'training').",
+ "source": {
+  "optuna_study_db": "db-model-opt-5fold-v6_pw_f1_latent.db",
+  "study_name": "db-model-opt-5fold-v6_pw_f1_latent",
+  "trial_number": 37,
+  "cv_f1_feasible_class": 0.4134039676795489,
+  "model_uid": "X3BBRNYZKXHFDZPFTMQGCSJ6",
+  "weight_file": "X3BBRNYZKXHFDZPFTMQGCSJ6.pth"
+ },
+ "architecture": {
+  "input_size": 19,
+  "output_size": 1,
+  "initial_hidden_size": 208,
+  "num_hidden_layers": 5,
+  "activation": "tanh",
+  "weight_init": "kaiming_uniform_",
+  "hidden_dropout": 0.15516804962637143,
+  "output_activation": "none"
+ },
+ "resulting_layer_widths": [
+  19,
+  208,
+  156,
+  105,
+  54,
+  2,
+  1
+ ],
+ "training": {
+  "lr": 0.00011535714974665583,
+  "l2_weight_decay": 0.0003013800959087489,
+  "batch_size": 256,
+  "num_epochs": 40000,
+  "positive_class_weight": 13.168183609776959,
+  "decision_threshold_of_this_trial": 0.6360552036601541
+ }
+}

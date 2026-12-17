@@ -1,0 +1,21 @@
+{
+  "_about": "Synthetic example. 'counts' are the counts reported from the mining outputs, recounted by script_checks.py (i). 'claims' are the statements recomputed by robustness.py (iii): counts are numbers of articles (a member or family is counted once per article with at least one record of it); a rank is strict (a tie fails); ranges are in MPa (strength, modulus) or % (elongation).",
+  "counts": {
+    "screened": 10,
+    "retained": 6,
+    "excluded": 4,
+    "records": 12,
+    "values": 8,
+    "family_articles": {"plasticizers": 3, "non-cellulosic glucans": 2, "chitin": 1},
+    "member_articles": {"glycerol": 2, "pullulan": 2, "sorbitol": 1}
+  },
+  "claims": [
+    {"id": "glycerol_first_plasticizer", "type": "rank", "family": "plasticizers", "member": "glycerol", "rank": 1},
+    {"id": "plasticizers_first_additive_family", "type": "rank", "family": "plasticizers", "rank": 1,
+     "among": ["plasticizers", "clays and mineral fillers", "metals"]},
+    {"id": "pullulan_half_of_glucans", "type": "share_min", "family": "non-cellulosic glucans", "member": "pullulan",
+     "threshold": 0.5},
+    {"id": "tensile_strength_range", "type": "range", "property": "tensile_strength",
+     "families": ["chitin", "non-cellulosic glucans"], "lo": 12, "hi": 42.5, "rel_tol": 0.01}
+  ]
+}

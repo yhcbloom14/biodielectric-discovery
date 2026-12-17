@@ -1,0 +1,215 @@
+# Record filters of the main search (Supplementary Note 1, "LLM-assisted literature mining"), used by step 1.
+# Terms are matched case-insensitively in the title and abstract, with word boundaries, hyphen or space between
+# words and an optional plural ending. The cues describe document types, applications and synthetic polymers; the
+# prefilter terms are generic natural-polymer and film-form terms.
+
+# Removal of reviews: a title cue, or an abstract that describes itself as a review.
+review:
+  title_cues:
+    - review
+    - overview
+    - a survey
+    - survey of
+    - recent advances
+    - recent progress
+    - recent developments
+    - recent trends
+    - state of the art
+    - state-of-the-art
+    - current state
+    - current status
+    - current trends
+    - future trends
+    - future perspectives
+    - challenges and opportunities
+    - challenges and perspectives
+    - opportunities and challenges
+    - progress and challenges
+    - advances and challenges
+    - an update
+    - mini-review
+    - critical review
+    - comprehensive review
+    - systematic review
+    - literature review
+    - perspective
+    - opinion
+    - commentary
+    - editorial
+    - outlook
+    - a roadmap
+  abstract_cues:
+    - this review
+    - in this review
+    - we review
+    - this article reviews
+    - here we review
+    - herein we review
+    - this perspective
+    - this overview
+    - we summarize recent
+    - we summarise recent
+    - the aim of this review
+
+# Removal of off-topic records: a title cue; at least `abstract_min_hits` abstract cues when no in-scope term
+# appears in the title or abstract; or a synthetic polymer named in the title.
+off_topic:
+  title_cues:
+    - water purification
+    - water treatment
+    - water filtration
+    - wastewater
+    - waste water
+    - desalination
+    - heavy metal removal
+    - heavy metals
+    - dye removal
+    - pollutant removal
+    - pollutants removal
+    - removal of
+    - oil-water separation
+    - oil/water separation
+    - ultrafiltration
+    - nanofiltration
+    - reverse osmosis
+    - membrane adsorption
+    - membrane distillation
+    - photocatalytic
+    - photocatalysis
+    - photocatalyst
+    - electrocatalysis
+    - electrocatalyst
+    - catalytic degradation
+    - biocatalysis
+    - biocatalyst
+    - enzyme immobilization
+    - enzyme immobilisation
+    - immobilized enzyme
+    - monooxygenase
+    - drug delivery
+    - drug release
+    - wound healing
+    - wound dressing
+    - tissue engineering
+    - tissue scaffold
+    - bone regeneration
+    - cell proliferation
+    - advanced oxidation
+    - microplastic
+    - microplastics
+    - nanoplastic
+    - nanoplastics
+    - plastic waste
+    - plastic pollution
+    - plastic degradation
+    - plastic-degrading
+    - plastic recycling
+    - solar cell
+    - lithium
+    - battery separator
+    - supercapacitor electrode
+  abstract_cues:
+    - for water purification
+    - for water treatment
+    - removal efficiency
+    - adsorption capacity
+    - photocatalytic degradation
+    - catalytic activity
+    - enzymatic activity
+    - drug delivery system
+    - controlled drug release
+    - antibacterial activity against
+    - cell viability
+    - in vivo
+    - degradation of the dye
+  abstract_min_hits: 2
+  in_scope_terms:
+    - food packaging
+    - active packaging
+    - edible film
+    - edible coating
+    - food preservation
+    - packaging film
+    - packaging application
+    - printed electronics
+    - flexible electronics
+    - electronic substrate
+    - dielectric substrate
+    - flexible substrate
+  # A synthetic polymer named in the title (the main material of the article) also removes the record as
+  # off-topic; in-scope terms do not prevent this. Synthetic additives named only in the abstract do not count.
+  synthetic_matrix_title_cues:
+    - poly(lactic acid)
+    - polylactic acid
+    - polylactide
+    - poly(vinyl alcohol)
+    - polyvinyl alcohol
+    - poly(acrylic acid)
+    - polyacrylic acid
+    - poly(vinylidene fluoride)
+    - polyvinylidene fluoride
+    - polyethylene
+    - poly(ethylene terephthalate)
+    - polyethylene terephthalate
+    - polypropylene
+    - polystyrene
+    - polyurethane
+    - polyimide
+    - poly(methyl methacrylate)
+    - polymethyl methacrylate
+    - polycaprolactone
+    - polyacrylamide
+    - polyacrylonitrile
+    - poly(ethylene glycol)
+    - polyethylene glycol
+    - poly(ethylene oxide)
+    - polyethylene oxide
+    - poly(butylene succinate)
+    - poly(vinylpyrrolidone)
+    - polyvinylpyrrolidone
+    - poly(vinyl chloride)
+    - polyvinyl chloride
+    - polytetrafluoroethylene
+    - poly(dimethylsiloxane)
+    - polydimethylsiloxane
+    - epoxy resin
+    - nafion
+    - pedot
+    - polyaniline
+    - PLA
+    - PVA
+    - PAA
+    - PVDF
+    - PMMA
+    - PCL
+    - PDMS
+    - PEG
+    - PEO
+    - PVP
+    - PVC
+    - PTFE
+    - PLGA
+    - PEDOT
+    - PANI
+
+# Keyword prefilter: a record is kept when its title or abstract has a natural-polymer term and a film-form term.
+prefilter:
+  natural_polymer_terms:
+    - natural polymer
+    - naturally derived polymer
+    - bio-based polymer
+    - biopolymer
+    - polysaccharide
+    - protein-based polymer
+    - renewable polymer
+  film_terms:
+    - film
+    - thin film
+    - free-standing film
+    - membrane
+    - sheet
+    - substrate
+    - foil
+    - coating
+    - composite
+    - freestanding film

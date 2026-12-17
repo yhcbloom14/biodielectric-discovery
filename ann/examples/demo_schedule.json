@@ -1,0 +1,211 @@
+{
+ "note": "Demo only. Same as configs/acquisition_schedule.json except feasibility_threshold = 0, so that the small models trained on the synthetic examples can select candidates.",
+ "feasibility_threshold": 0.0,
+ "mechanical_constraint": {
+  "sigma_u_gt_MPa": 30.0,
+  "U_T_gt_MJ_m3": 5.0,
+  "from_loop": 3
+ },
+ "loops": {
+  "1": {
+   "stage": 1,
+   "shared": true,
+   "n_select": 41,
+   "exponents": {
+    "sigma_u": [
+     1,
+     0,
+     0
+    ],
+    "U_T": [
+     1,
+     0,
+     0
+    ],
+    "kappa": [
+     1,
+     0,
+     0
+    ]
+   }
+  },
+  "2": {
+   "stage": 1,
+   "shared": true,
+   "n_select": 35,
+   "exponents": {
+    "sigma_u": [
+     1,
+     0,
+     0
+    ],
+    "U_T": [
+     1,
+     0,
+     0
+    ],
+    "kappa": [
+     1,
+     0,
+     0
+    ]
+   }
+  },
+  "3": {
+   "stage": 2,
+   "shared": false,
+   "exponents": {
+    "sigma_u": [
+     1,
+     1,
+     1
+    ],
+    "U_T": [
+     1,
+     1,
+     1
+    ],
+    "kappa": [
+     1,
+     1,
+     0
+    ]
+   },
+   "n_select": {
+    "sigma_u": 12,
+    "U_T": 11,
+    "kappa": 12
+   }
+  },
+  "4": {
+   "stage": 2,
+   "shared": false,
+   "exponents": {
+    "sigma_u": [
+     1,
+     1,
+     1
+    ],
+    "U_T": [
+     1,
+     1,
+     1
+    ],
+    "kappa": [
+     1,
+     1,
+     0
+    ]
+   },
+   "n_select": {
+    "sigma_u": 12,
+    "U_T": 13,
+    "kappa": 10
+   }
+  },
+  "5": {
+   "stage": 2,
+   "shared": false,
+   "exponents": {
+    "sigma_u": [
+     1,
+     1,
+     1
+    ],
+    "U_T": [
+     1,
+     1,
+     1
+    ],
+    "kappa": [
+     1,
+     1,
+     0
+    ]
+   },
+   "n_select": {
+    "sigma_u": 13,
+    "U_T": 11,
+    "kappa": 11
+   }
+  },
+  "6": {
+   "stage": 2,
+   "shared": false,
+   "exponents": {
+    "sigma_u": [
+     1,
+     1,
+     1
+    ],
+    "U_T": [
+     1,
+     1,
+     1
+    ],
+    "kappa": [
+     1,
+     1,
+     0
+    ]
+   },
+   "n_select": {
+    "sigma_u": 14,
+    "U_T": 11,
+    "kappa": 10
+   }
+  },
+  "7": {
+   "stage": 3,
+   "shared": false,
+   "exponents": {
+    "sigma_u": [
+     1,
+     1,
+     4
+    ],
+    "U_T": [
+     1,
+     1,
+     4
+    ],
+    "kappa": [
+     1,
+     4,
+     0
+    ]
+   },
+   "n_select": {
+    "sigma_u": 12,
+    "U_T": 12,
+    "kappa": 11
+   }
+  },
+  "8": {
+   "stage": 3,
+   "shared": false,
+   "exponents": {
+    "sigma_u": [
+     1,
+     1,
+     4
+    ],
+    "U_T": [
+     1,
+     1,
+     4
+    ],
+    "kappa": [
+     1,
+     4,
+     0
+    ]
+   },
+   "n_select": {
+    "sigma_u": 12,
+    "U_T": 13,
+    "kappa": 10
+   }
+  }
+ }
+}

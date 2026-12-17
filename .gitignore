@@ -1,0 +1,57 @@
+# Internal review material (not part of the public repository)
+_internal/
+
+# Python
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+*.egg-info/
+.venv/
+venv/
+
+# Node
+node_modules/
+.next/
+
+# OS / editors
+.DS_Store
+.vscode/
+.idea/
+
+# Secrets and local configuration
+.env
+.env.*
+*.key
+*.token
+ui.token
+config.local.*
+!config.example.*
+
+# Large data, weights and outputs (published in the Zenodo dataset instead)
+*.pt
+*.pth
+*.ckpt
+*.pkl
+*.joblib
+*.npz
+*.h5
+*.parquet
+*.mph
+data/
+outputs/
+runs/
+!**/examples/data/
+
+# The dataset is unpacked into data/ at the root; only its README is tracked
+!/data/
+/data/*
+!/data/README.md
+
+# Demo and script outputs
+demo_output/
+llm_validation/out/
+# folders created next to matal/ when it is imported (robotics/matal/configs.py)
+robotics/cache/
+robotics/batch/
+robotics/model/
+robotics/ot2_proc/

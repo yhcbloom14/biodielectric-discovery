@@ -1,0 +1,7 @@
+# robotics/ - Python 3.10-3.12 (tested with Python 3.12.4)
+numpy>=1.24
+pandas>=2.0
+pyyaml>=6.0
+matplotlib>=3.7           # protocol tables and label sheets of OT2ProcGeneratorV7
+PyPDF2>=3.0,<4            # label sheets
+treepoem>=3.20            # DataMatrix codes on labels; needs Ghostscript on the PATH only when labels are printed

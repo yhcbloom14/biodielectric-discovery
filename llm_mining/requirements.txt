@@ -1,0 +1,4 @@
+# llm_mining/ - Python >= 3.10
+PyYAML>=6.0          # query and filter files
+requests>=2.31       # OpenAlex API (steps 1 and 5; not used with --mock)
+anthropic>=0.120     # Claude Messages API (steps 2, 3, 5 and 6; not used with --mock)

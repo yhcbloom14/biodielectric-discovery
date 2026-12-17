@@ -1,0 +1,69 @@
+{
+  "description": "Output of the additive-focused screening: one entry per article and pass.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "records"
+  ],
+  "properties": {
+    "records": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "doi",
+          "decision",
+          "reason_codes",
+          "matched_polymers",
+          "matched_additives",
+          "evidence_sentences"
+        ],
+        "properties": {
+          "doi": {
+            "type": "string"
+          },
+          "decision": {
+            "enum": [
+              "include",
+              "exclude",
+              "uncertain"
+            ]
+          },
+          "reason_codes": {
+            "type": "array",
+            "items": {
+              "enum": [
+                "eligible_same_system",
+                "review_or_non_experimental",
+                "no_named_natural_polymer",
+                "no_named_class_member",
+                "incidental_or_background_comention",
+                "same_system_not_established",
+                "ambiguous"
+              ]
+            }
+          },
+          "matched_polymers": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "matched_additives": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "evidence_sentences": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

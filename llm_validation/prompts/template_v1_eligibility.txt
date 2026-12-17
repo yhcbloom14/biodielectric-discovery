@@ -1,0 +1,36 @@
+Judge each article below against the eligibility criteria, using only its title and abstract.
+
+An article is eligible when all three conditions hold:
+C1 Matrix. A specific natural or naturally derived polymer, named in the title or abstract, forms the matrix of the material studied.
+C2 Film. The article reports original research in which the material is prepared or characterized as a film.
+C3 Use or characterization. The film is used in electronics, energy or sensing, in any functional role, or as a packaging film, or its electrical, dielectric, mechanical or barrier properties are characterized.
+
+Rules for C1
+- Natural or naturally derived polymers are made by living organisms, including their chemical derivatives: cellulose and its derivatives (for example nanocellulose, cellulose nanocrystals and nanofibrils, cellulose acetate and CMC), bacterial cellulose, chitin, chitosan, starch, alginate, pectin, carrageenan, agar and agarose, gelatin, collagen, silk fibroin, zein, gluten, soy, whey and casein proteins, keratin, lignin, natural rubber, guar, xanthan and gellan gums, pullulan, dextran and hyaluronic acid. You may use general knowledge only to recognize whether a named polymer is natural or synthetic.
+- Microbial polyesters (polyhydroxyalkanoates such as polyhydroxybutyrate, PHB, and its copolymers such as PHBV) count as natural polymers.
+- A concrete polymer must be named. Umbrella terms (biopolymer, bio-based polymer, natural polymer, naturally derived polymer, renewable polymer) and broad classes (polysaccharide, protein-based polymer) alone fail C1. Answer "unclear" if such a term strongly implies a specific polymer that is not named, or if it is unclear whether the named polymer is natural or synthetic.
+- Synthetic polymers do not count, including polymers made from bio-based monomers (for example PLA, PBS and bio-based PE) and petroleum-based polymers (for example PVA, PAA, PVDF, PET, PP, PE, PS, PU, PMMA, PCL, PDMS, polyimide, epoxy, PEDOT and PANI).
+- The natural polymer must be the matrix, that is, the film-forming material; synthetic additives, plasticizers, crosslinkers and fillers are allowed. C1 holds when the natural polymer is the sole or main matrix component (for example a chitosan/PVA blend film in which chitosan is the main component). It fails when a synthetic polymer is the matrix and the natural polymer is only a filler or minor additive (for example PLA reinforced with cellulose nanocrystals). If the title and abstract do not show which polymer forms the matrix, answer "unclear".
+
+Rules for C2
+- Films include films, thin films, free-standing films, membranes, sheets, foils, substrates, coatings, free-standing composites, and papers and nanopapers prepared as free-standing sheets.
+- Aerogels, foams, sponges, fibers, nanofiber mats, beads, particles and bulk materials fail C2 unless they are explicitly prepared or characterized as films. A hydrogel film counts as a film; a material that is only a hydrogel fails C2.
+- Reviews, overviews, surveys, perspectives, opinions, commentaries, news, editorials, book chapters, conference abstracts, patents, theses and other non-research items fail C2.
+
+Rules for C3
+- Uses in electronics, energy or sensing include any functional role: substrate or carrier films; dielectric, gate-dielectric or insulating layers; ion-conducting or solid polymer electrolytes (for example in supercapacitors and other energy-storage devices); piezoelectric, triboelectric or other energy-harvesting layers; sensor, transducer or actuator layers; conductor, electrode or current-collector matrix films; and encapsulation or barrier layers for electronics. Packaging includes food, active and edible packaging films and coatings.
+- Properties that count: electrical (including ionic conductivity), dielectric, piezoelectric, mechanical (for example tensile strength, modulus, elongation at break, toughness or puncture strength, or a statement such as "improved mechanical properties") and barrier properties (for example water vapor or oxygen permeability). They count even when no device or application is named.
+- Optical, thermal, antimicrobial, antioxidant, swelling or degradation data alone do not satisfy C3.
+- C3 fails when the film serves only an unrelated purpose, with no electronics, energy, sensing or packaging angle, even if its properties are reported: water treatment, purification, filtration or desalination; removal or adsorption of dyes, heavy metals or pollutants; catalysis or photocatalysis; enzymes or biocatalysis; tissue engineering, drug delivery, wound healing or other purely biomedical or clinical uses; wastewater or environmental remediation; plastic-waste, microplastics or soil-biodegradation studies; and analytical-chemistry or bioinformatics tools.
+
+General
+- If an abstract describes several films, judge the one that best meets the conditions.
+- Answer "unclear" only in the cases named above or when the title and abstract do not allow a judgment. Do not guess.
+
+For every "yes", copy the words from the title or abstract that show it, verbatim and at most 30 words. Leave the quote empty for "no" and "unclear". Give "polymer" as the natural polymer named for C1, or leave it empty. Give "basis" as the use or property that satisfies C3, or "none"; give barrier properties as "packaging" and ionic-conductivity or piezoelectric properties as "electrical".
+
+Return one entry for every article, using its label as the id.
+
+Articles
+
+{articles}
