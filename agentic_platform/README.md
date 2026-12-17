@@ -68,7 +68,7 @@ The web platform is hosted at https://design.miami-lab.org and provides two mode
    - Live runs dispatch three-dimensional electrostatic finite-element simulations to our licensed COMSOL Multiphysics
      server and live LLM turns, and therefore require an **access code**.
    - **How reviewers sign in**: open `https://design.miami-lab.org/access`, enter the reviewer access code provided in
-     the editorial submission notes (or open the one-click reviewer link provided there), and click **Sign in**. The
+     the editorial submission notes (or open the one-click reviewer link provided there), and click **Enter**. The
      browser goes directly to `/device-design` and displays the remaining shared quota (`20 of 20 runs left` initially).
    - **Quota, queueing and runtime during peer review**: a shared pool of **20 complete live design runs** is
      pre-approved for peer review (no manual approval step or user registration is required, preserving reviewer
